@@ -2260,6 +2260,11 @@ class NPUModelRunner(GPUModelRunner):
             pooler_output=[],
             ec_connector_output=ec_connector_output if self.supports_mm_inputs else None,
             cudagraph_stats=cudagraph_stats,
+            ngram_invalid_spec_tokens=(
+                self._ngram_invalid_spec_tokens.copy()
+                if self._ngram_invalid_spec_tokens
+                else None
+            ),
             **(
                 {} if vllm_version_is("0.20.2") else {"routed_experts": routed_experts_lists}
             ),
